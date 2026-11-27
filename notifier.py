@@ -116,7 +116,9 @@ class Notifier:
         chat_id = item.get("chat_id") or item.get("telegram_id")
         if not chat_id:
             return False, "telegram_id yo‘q"
-        markup = kb.webapp_button(BUTTON_TEXT, item.get("button_path") or "/")
+        # no path (e.g. a maintenance broadcast): plain message, no Web App button
+        path = item.get("button_path") or ""
+        markup = kb.webapp_button(BUTTON_TEXT, path) if path else None
         error = "RetryAfter"
         for _ in range(self.max_attempts):
             try:

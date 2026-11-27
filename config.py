@@ -21,5 +21,9 @@ BOT_API_TOKEN: str = _required("BOT_API_TOKEN")
 WEBAPP_URL: str = env.str("WEBAPP_URL", default="").strip().rstrip("/")
 
 
+# Planned maintenance: the bot only answers with an apology and hides the Web App (see maintenance.py).
+MAINTENANCE: bool = env.bool("MAINTENANCE", default=False)
+
+
 def webapp_enabled() -> bool:
     return WEBAPP_URL.startswith("https://")

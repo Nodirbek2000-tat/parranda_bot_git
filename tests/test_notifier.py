@@ -35,12 +35,12 @@ class NotifierTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(markup_urls(kwargs["reply_markup"]), [f"{WEBAPP}/cases/3"])
         self.api.report_notification.assert_awaited_once_with(1, True, None)
 
-    async def test_telegram_id_key_and_empty_path(self) -> None:
+    async def test_telegram_id_key_and_empty_path_sends_no_button(self) -> None:
         self.api.pending_notifications.return_value = [{"id": 2, "telegram_id": 777, "text": "x", "button_path": ""}]
         await self.notifier.process_once()
         kwargs = self.bot.send_message.await_args.kwargs
         self.assertEqual(kwargs["chat_id"], 777)
-        self.assertEqual(markup_urls(kwargs["reply_markup"]), [f"{WEBAPP}/"])
+        self.assertIsNone(kwargs["reply_markup"])
 
     async def test_bot_blocked_reports_failure(self) -> None:
         self.bot.send_message.side_effect = BotBlocked("Forbidden: bot was blocked by the user")

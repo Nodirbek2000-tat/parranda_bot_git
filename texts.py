@@ -22,6 +22,13 @@ ASK_LOGIN = (
     "Tizimga kirish uchun <b>login</b>ingizni yuboring.\n"
     "Bekor qilish: /cancel"
 )
+MAINTENANCE = (
+    "⚠️ <b>Texnik ishlar olib borilmoqda</b>\n\n"
+    "NNP platformasi bir necha soat ishlamaydi.\n"
+    "Noqulaylik uchun ming bor uzr so‘raymiz.\n\n"
+    "Platforma qayta ishga tushgach, shu bot orqali xabar beramiz."
+)
+MAINTENANCE_SHORT = "Texnik ishlar: NNP bir necha soat ishlamaydi. Uzr so‘raymiz."
 NOT_LINKED = "Siz hali tizimga kirmagansiz. Kirish uchun /start buyrug‘ini yuboring."
 WEBAPP_OFF = "ℹ️ Platforma havolasi hali sozlanmagan."
 NO_TASKS = "✅ Hozircha sizni kutayotgan vazifa yo‘q. Yangi vazifa bo‘lsa, bot darhol xabar beradi."
